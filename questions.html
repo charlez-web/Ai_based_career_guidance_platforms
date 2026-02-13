@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Career Guidance Platform</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* =======================
+   PAGE BACKGROUND
+   ======================= */
+body{
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#f8fafc;
+
+    background-image:
+      linear-gradient(rgba(15,23,42,0.85),rgba(15,23,42,0.85)),
+      url("https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=2000&q=90");
+
+    background-size:120% 120%;
+    animation:bgMove 22s ease-in-out infinite alternate;
+}
+
+@keyframes bgMove{
+    from{background-position:0% 50%;}
+    to{background-position:100% 50%;}
+}
+
+/* =======================
+   DARK MODE PAGE
+   ======================= */
+body.dark{
+    background-image:
+      linear-gradient(rgba(2,6,23,0.9),rgba(2,6,23,0.9)),
+      url("https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=2000&q=90");
+}
+
+/* =======================
+   THEME TOGGLE
+   ======================= */
+.theme-toggle{
+    position:fixed;
+    top:20px;
+    right:25px;
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    font-size:18px;
+    cursor:pointer;
+    background:white;
+    box-shadow:0 6px 18px rgba(0,0,0,0.4);
+    z-index:10;
+}
+
+/* =======================
+   IMAGE QUESTION TAB
+   ======================= */
+.container{
+    width:100%;
+    max-width:950px;
+    padding:45px;
+    border-radius:24px;
+
+    background-image:
+      linear-gradient(rgba(2,6,23,0.75),rgba(2,6,23,0.75)),
+      url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=90");
+
+    background-size:cover;
+    background-position:center;
+    box-shadow:0 35px 70px rgba(0,0,0,0.55);
+    animation:fadeSlide 0.9s ease;
+}
+
+/* Dark container */
+body.dark .container{
+    background-image:
+      linear-gradient(rgba(2,6,23,0.88),rgba(2,6,23,0.88)),
+      url("https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1800&q=90");
+}
+
+/* =======================
+   HEADER
+   ======================= */
+.icon-header{
+    text-align:center;
+    font-size:34px;
+    margin-bottom:10px;
+    animation:floatIcons 3s ease-in-out infinite;
+}
+
+h1{
+    text-align:center;
+    color:#e0f2fe;
+}
+
+p{
+    text-align:center;
+    font-size:14px;
+    color:#c7d2fe;
+    margin-bottom:30px;
+}
+
+/* =======================
+   QUESTIONS
+   ======================= */
+.question{
+    margin-bottom:22px;
+}
+
+label{
+    font-weight:600;
+    font-size:14px;
+    margin-bottom:6px;
+    display:block;
+    color:#f8fafc;
+}
+
+/* =======================
+   INPUTS
+   ======================= */
+input,textarea,select{
+    width:100%;
+    padding:13px 14px;
+    border-radius:10px;
+    border:none;
+    font-size:14px;
+    outline:none;
+    background:rgba(255,255,255,0.92);
+    color:#020617;
+}
+
+textarea{resize:none;}
+
+input:focus,textarea:focus,select:focus{
+    outline:2px solid #60a5fa;
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select{
+    background:rgba(2,6,23,0.9);
+    color:white;
+}
+
+/* =======================
+   ERROR
+   ======================= */
+.error{
+    color:#f87171;
+    font-size:12px;
+    display:none;
+    margin-top:5px;
+}
+
+/* =======================
+   BUTTON
+   ======================= */
+button.submit{
+    width:100%;
+    padding:16px;
+    margin-top:20px;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    border:none;
+    border-radius:16px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button.submit:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 35px rgba(37,99,235,0.6);
+}
+
+/* =======================
+   NOTE
+   ======================= */
+.note{
+    text-align:center;
+    font-size:12px;
+    margin-top:14px;
+    color:#c7d2fe;
+}
+
+/* =======================
+   ANIMATIONS
+   ======================= */
+@keyframes fadeSlide{
+    from{opacity:0;transform:translateY(25px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes floatIcons{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+    100%{transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+
+<div class="container">
+
+    <div class="icon-header">🎓 📘 💻 🔬 🎨 💼</div>
+    <h1>Career Assessment</h1>
+    <p>For 12th graduates & job seekers</p>
+
+    <div class="question">
+        <label>Highest educational qualification</label>
+        <select id="q1" onchange="check12th()">
+            <option value="">Select</option>
+            <option>12th Pass</option>
+            <option>Diploma</option>
+            <option>Graduate</option>
+            <option>Postgraduate</option>
+        </select>
+        <div class="error" id="e1">Please select an option</div>
+    </div>
+
+    <div class="question" id="collegeJobBox" style="display:none;">
+        <label>After 12th, what do you prefer?</label>
+        <select id="q1a">
+            <option value="">Select</option>
+            <option>Join a College</option>
+            <option>Start a Job</option>
+        </select>
+        <div class="error" id="e1a">Please select an option</div>
+    </div>
+
+    <div class="question">
+        <label>Stream or field studied</label>
+        <input type="text" id="q2">
+        <div class="error" id="e2">Letters only (min 3 characters)</div>
+    </div>
+
+    <div class="question">
+        <label>Strongest subjects or areas</label>
+        <textarea id="q3" rows="2"></textarea>
+        <div class="error" id="e3">Letters & spaces only</div>
+    </div>
+
+    <div class="question">
+        <label>Your strongest skills</label>
+        <textarea id="q4" rows="2"></textarea>
+        <div class="error" id="e4">Letters & commas only</div>
+    </div>
+
+    <div class="question">
+        <label>Preferred type of tasks</label>
+        <select id="q5">
+            <option value="">Select</option>
+            <option>Analytical</option>
+            <option>Creative</option>
+            <option>Technical</option>
+            <option>People-oriented</option>
+        </select>
+        <div class="error" id="e5">Please select an option</div>
+    </div>
+
+    <div class="question">
+        <label>Current status</label>
+        <select id="q6">
+            <option value="">Select</option>
+            <option>Student</option>
+            <option>Fresher</option>
+            <option>Job Seeker</option>
+            <option>Working Professional</option>
+        </select>
+        <div class="error" id="e6">Please select an option</div>
+    </div>
+
+    <div class="question">
+        <label>Career path of interest</label>
+        <input type="text" id="q7">
+        <div class="error" id="e7">Letters only (min 3 characters)</div>
+    </div>
+
+    <button class="submit" onclick="validateForm()">Submit Assessment</button>
+
+    <div class="note">❌ No skipping • ❌ No symbols • ✅ Valid answers only</div>
+</div>
+
+<script>
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+}
+
+function check12th(){
+    collegeJobBox.style.display =
+      (q1.value==="12th Pass") ? "block" : "none";
+}
+
+function validateForm(){
+    let valid=true;
+    const text=/^[A-Za-z\s]{3,}$/;
+    const list=/^[A-Za-z,\s]{3,}$/;
+
+    function err(id,cond){
+        document.getElementById(id).style.display=cond?"block":"none";
+        if(cond) valid=false;
+    }
+
+    err("e1",q1.value==="");
+    if(q1.value==="12th Pass") err("e1a",q1a.value==="");
+    err("e2",!text.test(q2.value.trim()));
+    err("e3",!text.test(q3.value.trim()));
+    err("e4",!list.test(q4.value.trim()));
+    err("e5",q5.value==="");
+    err("e6",q6.value==="");
+    err("e7",!text.test(q7.value.trim()));
+
+    if(valid) alert("Assessment submitted successfully!");
+}
+</script>
+<!-- CHATBOT BUTTON -->
+<div id="chatbot-toggle">🤖</div>
+
+<!-- CHATBOT WINDOW -->
+<div id="chatbot-box">
+    <div id="chatbot-header">
+        AI Career Bot
+        <span onclick="toggleChat()">✖</span>
+    </div>
+
+    <div id="chatbot-messages"></div>
+
+    <div id="chatbot-input">
+        <input type="text" id="chatInput" placeholder="Ask me anything..."
+               onkeydown="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()">➤</button>
+    </div>
+</div>
+
+<style>
+/* CHATBOT BUTTON */
+#chatbot-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg,#2563eb,#4a6cf7);
+    color: #fff;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    z-index: 9999;
+}
+
+/* CHATBOT BOX */
+#chatbot-box {
+    position: fixed;
+    bottom: 85px;
+    right: 20px;
+    width: 300px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* HEADER */
+#chatbot-header {
+    background: linear-gradient(135deg,#2563eb,#4a6cf7);
+    color: #ffffff;
+    padding: 12px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#chatbot-header span {
+    cursor: pointer;
+}
+
+/* MESSAGES */
+#chatbot-messages {
+    padding: 10px;
+    height: 220px;
+    overflow-y: auto;
+    font-size: 13px;
+}
+
+/* BOT MESSAGE (FIXED TEXT COLOR) */
+.bot {
+    background: #eef2ff;
+    color: #000000;        /* ✅ BLACK TEXT */
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+/* USER MESSAGE */
+.user {
+    background: #2563eb;
+    color: #ffffff;        /* ✅ WHITE TEXT */
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    text-align: right;
+    font-size: 13px;
+}
+
+/* INPUT */
+#chatbot-input {
+    display: flex;
+    border-top: 1px solid #ddd;
+}
+
+#chatbot-input input {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    outline: none;
+    color: #000000;        /* ✅ BLACK INPUT TEXT */
+    background: #ffffff;
+}
+
+#chatbot-input button {
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 0 14px;
+    cursor: pointer;
+}
+</style>
+
+<script>
+const chatbot = document.getElementById("chatbot-box");
+const messages = document.getElementById("chatbot-messages");
+
+document.getElementById("chatbot-toggle").onclick = toggleChat;
+
+function toggleChat() {
+    chatbot.style.display = chatbot.style.display === "flex" ? "none" : "flex";
+    if (messages.innerHTML === "") {
+        botMessage("Hi 👋 I’m your AI Career Assistant. Ask me about careers, college, jobs, or this website.");
+    }
+}
+
+function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const text = input.value.trim();
+    if (!text) return;
+
+    userMessage(text);
+    input.value = "";
+
+    setTimeout(() => botReply(text), 600);
+}
+
+function userMessage(text) {
+    messages.innerHTML += `<div class="user">${text}</div>`;
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function botMessage(text) {
+    messages.innerHTML += `<div class="bot">${text}</div>`;
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function botReply(msg) {
+    msg = msg.toLowerCase();
+
+    if (msg.includes("hi") || msg.includes("hello")) {
+        botMessage("Hello 😊 How can I help you with your career?");
+    }
+    else if (msg.includes("website") || msg.includes("platform")) {
+        botMessage("This is an AI Career Guidance platform for 12th graduates and job seekers.");
+    }
+    else if (msg.includes("career")) {
+        botMessage("Career guidance helps you choose the right path based on your skills, interests, and education.");
+    }
+    else if (msg.includes("college")) {
+        botMessage("If you prefer learning and long-term growth, college is a good option.");
+    }
+    else if (msg.includes("job")) {
+        botMessage("If you want early income and experience, starting a job can be beneficial.");
+    }
+    else if (msg.includes("skills")) {
+        botMessage("Important skills include communication, technical skills, problem-solving, and adaptability.");
+    }
+    else if (msg.includes("assessment")) {
+        botMessage("The assessment analyzes your answers to recommend suitable career paths.");
+    }
+    else if (msg.includes("confused") || msg.includes("help")) {
+        botMessage("Don’t worry 😊 Answer the assessment honestly and I’ll guide you.");
+    }
+    else {
+        botMessage("I’m still learning 🤖 Please ask about careers, college, jobs, or skills.");
+    }
+}
+</script>
+
+</body>
+</html>
